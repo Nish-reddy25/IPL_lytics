@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="IPLytics — IPL match and player performance analytics." />
+  <title>IPLytics | Cricket Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard">
+        <span class="brand-mark" aria-hidden="true"><span class="brand-ball">●</span><span class="brand-stumps">Ⅲ</span></span>
+        <span><b>IPLYTICS</b><small>CRICKET INTELLIGENCE</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span> Overview</button>
+        <button class="nav-item" data-page="teams"><span class="nav-icon">◈</span> Team analytics</button>
+        <button class="nav-item" data-page="players"><span class="nav-icon">♙</span> Player analytics</button>
+        <button class="nav-item" data-page="venues"><span class="nav-icon">⌖</span> Venue insights</button>
+        <button class="nav-item" data-page="toss"><span class="nav-icon">◉</span> Toss impact</button>
+        <button class="nav-item" data-page="matches"><span class="nav-icon">▤</span> Match explorer</button>
+        <button class="nav-item" data-page="compare"><span class="nav-icon">⇄</span> Compare teams</button>
+      </nav>
+      <div class="side-bottom">
+        <div class="data-card">
+          <span class="live-dot"></span><b>DATA MODE</b>
+          <p id="dataModeLabel">Demo dataset</p>
+          <small>Connect the team API to load verified match records.</small>
+        </div>
+        <button class="nav-item" id="themeToggle"><span class="nav-icon">☼</span> Toggle appearance</button>
+        <div class="sidebar-foot">DB SKILLS PROJECT · 2026</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>IPLytics</span><i>/</i><b id="pageCrumb">Overview</b></div>
+        <div class="top-actions">
+          <span class="season-label">SEASON</span>
+          <select id="globalSeason" class="top-select" aria-label="Select season">
+            <option value="all">All seasons</option>
+            <option>2026</option><option>2025</option><option>2024</option><option>2023</option>
+            <option>2022</option><option>2021</option><option>2020</option><option>2019</option>
+          </select>
+          <button class="icon-btn" id="refreshBtn" title="Refresh dashboard">↻</button>
+          <div class="avatar">IP</div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="hero-trophy">
+          <div class="hero-copy"><div class="eyebrow">THE LEAGUE. THE LEGACY. THE NUMBERS.</div><h1>Every run tells a story<span class="accent">.</span></h1><p>Explore IPL teams, players, venues and match-day trends in one interactive analytics hub.</p><div class="hero-pills"><span>TEAM RECORDS</span><span>PLAYER INSIGHTS</span><span>MATCH DATA</span></div></div>
+          <div class="trophy-visual"><img src="https://ismglobe.com/wp-content/uploads/2024/03/IPL-trophy.jpeg" alt="Indian Premier League championship trophy" onerror="this.style.display='none';this.parentElement.classList.add('trophy-fallback')"><span class="trophy-caption">THE ULTIMATE PRIZE</span></div>
+        </div>
+        <div class="welcome-row">
+          <div><div class="eyebrow">THE NUMBERS BEHIND THE GAME</div><h1>IPL at a glance<span class="accent">.</span></h1>
+            <p class="subhead">Explore the league through match data, team records and player performance.</p></div>
+          <div class="date-chip"><span class="live-dot"></span> DATA-DRIVEN CRICKET</div>
+        </div>
+        <div class="notice" id="apiNotice"><b>Backend status:</b> Connecting to the IPLytics API. Demo data will remain visible if the database is not available.</div>
+        <div class="kpi-grid">
+          <article class="kpi-card"><div class="kpi-top"><span>Matches in preview</span><span class="kpi-icon">▤</span></div><strong id="kpiMatches">1,243</strong><small><span class="positive">●</span> Dataset coverage placeholder</small></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Teams represented</span><span class="kpi-icon">◈</span></div><strong id="kpiTeams">10</strong><small>Historical & current franchises</small></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Runs in preview</span><span class="kpi-icon">↗</span></div><strong id="kpiRuns">2.9M</strong><small>Illustrative display value</small></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Wickets in preview</span><span class="kpi-icon">✦</span></div><strong id="kpiWickets">18.4K</strong><small>Illustrative display value</small></article>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">PERFORMANCE OVERVIEW</div><h2>League trends</h2></div><span class="muted tiny">Interactive sample visualizations</span></div>
+        <div class="chart-grid">
+          <article class="panel chart-panel wide"><div class="panel-head"><div><h3>Runs by season</h3><p>Total runs scored across selected seasons</p></div><span class="chart-tag">SEASON TREND</span></div><div class="chart-wrap"><canvas id="runsChart"></canvas></div></article>
+          <article class="panel chart-panel"><div class="panel-head"><div><h3>Win distribution</h3><p>Illustrative team share</p></div><span class="chart-tag">TEAMS</span></div><div class="chart-wrap doughnut-wrap"><canvas id="winsChart"></canvas></div><div id="winsLegend" class="legend-list"></div></article>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">HISTORICAL HONOURS</div><h2>IPL championship leaderboard</h2><p class="section-note">Official title count is separate from match-win statistics.</p></div><button class="text-button" data-go="teams">Explore teams ↗</button></div>
+        <article class="panel table-panel">
+          <div class="panel-head"><div><h3>Most successful franchises</h3><p>Championship titles, 2008–2026</p></div><span class="chart-tag gold-tag">THE TROPHY CHASE</span></div>
+          <div class="table-scroll"><table><thead><tr><th>RANK</th><th>TEAM</th><th>CHAMPIONSHIP YEARS</th><th class="right">TITLES</th></tr></thead><tbody id="championTable"></tbody></table></div>
+          <div class="table-foot">Championship history is a curated reference, separate from ball-by-ball metrics. Source: published IPL season winners list. Historical franchises are retained for accuracy. <a href="https://www.business-standard.com/cricket/ipl/2008-to-2026-check-full-list-of-ipl-winners-runners-up-and-their-captains-126053100390_1.html" target="_blank" rel="noreferrer">Reference ↗</a></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-teams">
+        <div class="page-title"><div class="eyebrow">FRANCHISE PERFORMANCE</div><h1>Team analytics<span class="accent">.</span></h1><p class="subhead">Compare franchise records, winning trends and championship history.</p></div>
+        <div class="filter-row"><label>Find a team <input id="teamSearch" type="search" placeholder="Search team name..."></label><label>Record view <select id="teamSort"><option value="titles">Championship titles</option><option value="name">Team name</option></select></label></div>
+        <div id="teamCards" class="team-grid"></div>
+        <div class="chart-grid"><article class="panel chart-panel wide"><div class="panel-head"><div><h3>Championship titles by franchise</h3><p>All-time IPL title count</p></div></div><div class="chart-wrap"><canvas id="titlesChart"></canvas></div></article></div>
+      </section>
+
+      <section class="page" id="page-players">
+        <div class="page-title"><div class="eyebrow">INDIVIDUAL PERFORMANCE</div><h1>Player analytics<span class="accent">.</span></h1><p class="subhead">Explore batting and bowling leaderboards from the connected database.</p></div>
+        <div class="filter-row"><label>Search player <input id="playerSearch" type="search" placeholder="Search player..."></label><label>Discipline <select id="playerType"><option value="batting">Batting leaders</option><option value="bowling">Bowling leaders</option></select></label></div>
+        <article class="panel table-panel"><div class="panel-head"><div><h3 id="playerTableTitle">Top run scorers</h3><p>Player leaderboard from the connected database</p></div><span class="chart-tag">PLAYER STATS</span></div><div class="table-scroll"><table><thead id="playerHead"></thead><tbody id="playerBody"></tbody></table></div></article>
+        <div class="chart-grid"><article class="panel chart-panel wide"><div class="panel-head"><div><h3>Performance comparison</h3><p>Selected sample player metrics</p></div></div><div class="chart-wrap"><canvas id="playerChart"></canvas></div></article></div>
+      </section>
+
+      <section class="page" id="page-venues">
+        <div class="page-title"><div class="eyebrow">GROUND CONDITIONS</div><h1>Venue insights<span class="accent">.</span></h1><p class="subhead">Understand scoring patterns and venue characteristics.</p></div>
+        <div class="filter-row"><label>Search venue <input id="venueSearch" type="search" placeholder="Search stadium..."></label><label>Sort by <select id="venueSort"><option value="matches">Matches played</option><option value="score">Average first innings</option></select></label></div>
+        <div id="venueCards" class="venue-grid"></div>
+        <div class="chart-grid"><article class="panel chart-panel wide"><div class="panel-head"><div><h3>Average first-innings score</h3><p>Venue records from the connected database</p></div></div><div class="chart-wrap"><canvas id="venueChart"></canvas></div></article></div>
+      </section>
+
+      <section class="page" id="page-toss">
+        <div class="page-title"><div class="eyebrow">MATCH STRATEGY</div><h1>Toss impact<span class="accent">.</span></h1><p class="subhead">Explore whether the toss decision aligns with match outcomes.</p></div>
+        <div class="kpi-grid three">
+          <article class="kpi-card"><div class="kpi-top"><span>Toss winners who won</span><span class="kpi-icon">◉</span></div><strong>51.8%</strong><small>Illustrative sample value</small></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Chose to field</span><span class="kpi-icon">↘</span></div><strong>62.4%</strong><small>Illustrative sample value</small></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Chose to bat</span><span class="kpi-icon">↗</span></div><strong>37.6%</strong><small>Illustrative sample value</small></article>
+        </div>
+        <div class="chart-grid"><article class="panel chart-panel"><div class="panel-head"><div><h3>Toss decision split</h3><p>Bat first vs field first</p></div></div><div class="chart-wrap"><canvas id="tossDecisionChart"></canvas></div></article><article class="panel chart-panel"><div class="panel-head"><div><h3>Toss winner outcome</h3><p>Won vs lost match</p></div></div><div class="chart-wrap"><canvas id="tossOutcomeChart"></canvas></div></article></div>
+        <div class="notice">Method note: abandoned/no-result matches and super-over outcomes need consistent treatment. Final percentages must be recalculated from the imported match table.</div>
+      </section>
+
+      <section class="page" id="page-matches">
+        <div class="page-title"><div class="eyebrow">BALL-BY-BALL EXPLORER</div><h1>Match explorer<span class="accent">.</span></h1><p class="subhead">Search match records and open an innings scorecard.</p></div>
+        <div class="filter-row match-filters"><label>Search match <input id="matchSearch" type="search" placeholder="Team, venue or season..."></label><label>Season <select id="matchSeason"><option value="all">All seasons</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option></select></label></div>
+        <div id="matchList" class="match-list"></div>
+        <div id="scorecardModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-backdrop" data-close-modal></div><div class="modal-card"><button class="modal-close" data-close-modal>×</button><div class="eyebrow">MATCH SCORECARD</div><h2 id="modalTitle">Match details</h2><div id="modalContent"></div></div></div>
+      </section>
+
+      <section class="page" id="page-compare">
+        <div class="page-title"><div class="eyebrow">HEAD-TO-HEAD</div><h1>Compare teams<span class="accent">.</span></h1><p class="subhead">Choose two franchises to compare their historical championship records.</p></div>
+        <div class="panel compare-panel"><div class="compare-selects"><label>Team A<select id="compareA"></select></label><div class="versus">VS</div><label>Team B<select id="compareB"></select></label></div><button class="primary-btn" id="compareBtn">Compare teams <span>→</span></button><div id="compareResult" class="compare-result"></div></div>
+      </section>
+
+      <footer class="footer"><span>IPLYTICS <i>·</i> DB SKILLS PROJECT</span><span>Cricket data, made insightful.</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
